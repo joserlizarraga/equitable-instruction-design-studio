@@ -1,6 +1,7 @@
 from pathlib import Path
 from html import escape
 import json
+from report_graphics import build_graphics, GRAPHICS_CSS, GRAPHICS_JS
 
 ROOT = Path(__file__).resolve().parent
 CASES = json.loads((ROOT / 'cases.json').read_text())
@@ -63,6 +64,7 @@ featured = '\n'.join(course_case(next(c for c in CASES if c['id']==key),True) fo
 additional = '\n'.join(course_case(c) for c in CASES if c['id'] not in featured_ids)
 week_cards = '\n'.join(f'''<li><p class="week-date">{e(w['date'])}, 2026</p><h3>{e('Course coherence' if w['label']=='Cohesion' else w['label'])}</h3><p>{e(w['intro'])}</p><details><summary>Design work in this session</summary><ul>{''.join('<li>'+e(m)+'</li>' for m in w['moves'])}</ul><p><strong>Intended product:</strong> {e(w['output'])}</p></details></li>''' for w in WEEKS)
 follow_cards = '\n'.join(followup_card(row) for row in FOLLOW_UP)
+GRAPHICS_HTML, GRAPHICS_ASSETS, GRAPHICS_DATA = build_graphics(ROOT, FOLLOW_UP)
 
 CSS = r'''
 :root{--blue:#002676;--deep:#071f39;--gold:#FDB515;--ink:#172a3c;--muted:#4c5e70;--line:#cbd5e1;--wash:#f1f5fa;--teal:#00645d;--pale:#edf6f3;--max:1200px}
@@ -73,6 +75,8 @@ CSS = r'''
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{html{scroll-padding-top:0}body{font:10.5pt/1.5 Arial,sans-serif;color:#000;background:white}.wrap{max-width:none;padding:0}.institution,.site-header,.skip,.hero .actions,.response-filters,.filter-result,.footer-actions,.resource-bridge .actions{display:none!important}.hero,.resource-bridge,.footer{background:white;color:#000;border-bottom:1px solid #888}.hero p,.hero .eyebrow,.hero h1 em,.resource-bridge p,.resource-bridge .eyebrow,.footer a{color:#222}.hero-grid{padding:20px 0;gap:25px;grid-template-columns:1.1fr 1fr}.hero h1{font-size:28pt}.hero .lead{font-size:11pt}.hero-note{font-size:9pt}.report-facts{padding:15px 0}.report-facts dt{font-size:19pt}.report-facts dd,.source-line,.evidence-label,.status-label{font-size:9pt}.section{padding:25px 0;background:white}.section h2{font-size:22pt}.section-head{display:block}.head-note{max-width:none;margin-top:10px}.overview-grid,.lessons-grid,.evidence-grid,.resource-grid,.credit-grid{display:block}.aims,.evidence-side{margin-top:20px}.workshop-list,.follow-grid,.case-grid{display:block}.follow-card,.course-case,.workshop-list>li{margin-bottom:17px;break-inside:avoid}.follow-card[hidden]{display:block!important}.follow-card:last-child:nth-child(odd){display:block}.follow-card h3,.case-title{font-size:14pt}.case-cue{display:none}.course-case>summary{padding:14px}.case-body{padding:0 15px 15px}.follow-card,.aims,.evidence-note,.finding-summary,.interpretation,.comparison>div{background:white}.comparison{grid-template-columns:1fr 1fr;gap:15px}.lesson{padding:14px 0;break-inside:avoid}.next-list>li{padding:16px 0;break-inside:avoid}.resource-bridge{padding:25px 0}.resource-bridge h2{font-size:21pt}.resource-offers{display:none}.print-note{display:block!important;font-size:9pt}.credits{padding:25px 0}.credits h2{font-size:16pt}.footer{padding:15px 0}details{break-inside:auto}summary{list-style:none}table{font-size:10pt}th,td{padding:10px}a{color:#000}.case-body a::after,.print-note a::after{content:' (' attr(href) ')';font-size:8pt;overflow-wrap:anywhere}@page{margin:.65in}}
 '''
+
+CSS += GRAPHICS_CSS
 
 HTML = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -91,7 +95,7 @@ HTML = f'''<!doctype html>
 
 <section class="section workshop" id="workshop" aria-labelledby="workshop-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">What we did</p><h2 id="workshop-title">Four sessions.<br>Real course decisions.</h2></div><p class="head-note">The workshop arc moved from community and collaboration to creativity and course coherence. The accounts below summarize the four session memos.</p></div><ol class="workshop-list">{week_cards}</ol><div class="interpretation"><p><strong>A recurring feature:</strong> faculty examined colleagues’ work and then worked on a concrete part of their own course, with design support available at the moment they needed it. Session products were drafts and design aims; implementation is addressed separately in the follow-up below.</p></div></div></section>
 
-<section class="section" id="teaching" aria-labelledby="teaching-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">What faculty put into practice</p><h2 id="teaching-title">Changes carried<br>into teaching.</h2></div><p class="head-note">Five faculty responded to a short December follow-up about course changes connected to the fellowship, what they noticed, and what they wanted to develop next.</p></div><div class="finding-summary"><strong>Four respondents selected that they had tried or adapted an idea.</strong><p>Reported changes included collaborative projects, paired comparative analysis, grouping practices, bCourses organization, and captioned instructional video. Faculty described promising observations and continuing questions about engagement, workload, and scale.</p></div><p class="status-note">The fifth respondent selected “not yet” while describing a landing-page navigation update after a summer course had ended. That response is included with its original status. These are faculty accounts of practice and perceived effects; they are not a direct assessment of student learning.</p><div class="response-filters" id="response-filters" role="group" aria-label="Filter faculty follow-up accounts" hidden><button type="button" data-filter="all" aria-pressed="true">All five responses</button><button type="button" data-filter="collaboration" aria-pressed="false">Collaboration</button><button type="button" data-filter="organization" aria-pressed="false">Course organization &amp; access</button></div><p class="filter-result" id="filter-result" role="status" hidden></p><div class="follow-grid" id="follow-grid">{follow_cards}</div></div></section>
+<section class="section" id="teaching" aria-labelledby="teaching-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">What faculty put into practice</p><h2 id="teaching-title">Changes carried<br>into teaching.</h2></div><p class="head-note">Five faculty responded to a short December follow-up about course changes connected to the fellowship, what they noticed, and what they wanted to develop next.</p></div>{GRAPHICS_HTML}<p class="status-note">These are faculty accounts of practice and perceived effects; student learning was not directly assessed by this follow-up.</p><h3 class="accounts-heading" id="accounts-title">Explore the five accounts</h3><div class="response-filters" id="response-filters" role="group" aria-label="Filter faculty follow-up accounts" hidden><button type="button" data-filter="all" aria-pressed="true">All five responses</button><button type="button" data-filter="collaboration" aria-pressed="false">Collaboration</button><button type="button" data-filter="organization" aria-pressed="false">Course organization &amp; access</button></div><p class="filter-result" id="filter-result" role="status" hidden></p><div class="follow-grid" id="follow-grid">{follow_cards}</div></div></section>
 
 <section class="section examples" id="examples" aria-labelledby="examples-title"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Look inside the design work</p><h2 id="examples-title">The choices behind<br>a course revision.</h2></div><p class="head-note">These accounts draw on the original workshop and artifact analysis. Open an account to see the design reasoning and the evidence available for it.</p></div><p class="lede">Some sources include earlier and revised assignments. Others describe a proposal, an existing practice, or a revision documented in a memo. Those differences remain visible in each account.</p><div class="case-grid">{featured}</div><details class="more-cases"><summary>Four additional course design accounts</summary><div class="case-grid">{additional}</div></details></div></section>
 
@@ -132,6 +136,7 @@ function showFilter(theme,updateURL=false){{
 filters.hidden=false;result.hidden=false;
 filters.addEventListener('click',event=>{{const button=event.target.closest('[data-filter]');if(button)showFilter(button.dataset.filter,true);}});
 const requested=new URLSearchParams(location.search).get('focus');showFilter(validFilters.includes(requested)?requested:'all');
+{GRAPHICS_JS}
 const printButton=document.getElementById('print-report');printButton.hidden=false;printButton.addEventListener('click',()=>window.print());
 let printState=[];
 window.addEventListener('beforeprint',()=>{{printState=[...document.querySelectorAll('details')].map(detail=>[detail,detail.open]);for(const [detail] of printState)detail.open=true;}});
@@ -145,3 +150,4 @@ window.addEventListener('hashchange',revealTarget);revealTarget();
 '''
 (ROOT / 'index.html').write_text(HTML)
 print('Built report:', len(HTML.encode('utf-8')), 'bytes; 5 follow-up accounts; 8 course cases.')
+

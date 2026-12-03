@@ -1,0 +1,42 @@
+{
+  "source": "Faculty Fellows teaching follow-up, December 2–3, 2026",
+  "responses": 5,
+  "selected_tried_or_adapted": 4,
+  "selected_not_yet": 1,
+  "status_note": "The not-yet response also described a landing-page navigation update. The original status is retained.",
+  "coding_note": "Categories summarize the open-text change descriptions. Categories overlap; counts are mentions in responses, not measured student outcomes.",
+  "changes": [
+    {
+      "label": "Collaboration & grouping",
+      "responses": 3,
+      "account_ids": [
+        "follow-project",
+        "follow-comparison",
+        "follow-relevance"
+      ]
+    },
+    {
+      "label": "bCourses organization & navigation",
+      "responses": 3,
+      "account_ids": [
+        "follow-relevance",
+        "follow-access",
+        "follow-landing"
+      ]
+    },
+    {
+      "label": "Assignments linked to professional development",
+      "responses": 1,
+      "account_ids": [
+        "follow-relevance"
+      ]
+    },
+    {
+      "label": "Captioned instructional video",
+      "responses": 1,
+      "account_ids": [
+        "follow-access"
+      ]
+    }
+  ]
+}

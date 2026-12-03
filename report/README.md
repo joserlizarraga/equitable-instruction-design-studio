@@ -17,3 +17,13 @@ The conceptual references explain the report’s framing, not a claim that every
 ## Verification
 
 The report checks cover identifiers, internal links, accessibility references, account counts, JavaScript syntax, and private-data exclusions. Browser QA covers theme filters, keyboard-operated disclosures, links between cases and follow-up accounts, the resource link, and the phone layout.
+
+
+
+## Faculty report-out graphics
+
+The follow-up section includes a five-response implementation summary, a bar chart of changes mentioned in the open-text answers, and a concrete before/after example of paired organizational analysis. The web graphics use readable HTML with text values; color is supplementary. Counts preserve the four tried/adapted selections and the fifth “not yet” selection.
+
+`report_graphics.py` builds the graphic markup and reusable 16:9 SVGs in `graphics/`. `graphics/data.json` records counts and public account references. Change themes are interpretive coding, overlap, and include navigation described by the “not yet” respondent. They are not separate checkbox answers, adoption rates for all fellows, or independently verified outcomes.
+
+Each graphic offers Open SVG and a browser-generated 2400×1350 PNG for slides. Exported graphics include their source note and evidence qualification. PNG export needs the site’s SVG assets and browser JavaScript; the main report content and visual summaries remain readable without JavaScript. Regenerate with `python build_report.py` and run both `python check_report.py` and `python check_graphics.py` after edits.
