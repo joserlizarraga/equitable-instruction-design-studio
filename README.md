@@ -28,3 +28,8 @@ Course-page exports use inline styles, actual anchor links, and native details/s
 ## Checks
 
 Run `node prepare.mjs` followed by `node checks/templates.mjs`. The check verifies all eight generated pages, working anchor targets, escaping of custom text, accepted and rejected URLs, and exclusion of private reference assets and executable HTML. Browser QA also covers the live form, keyboard controls, module changes, browser saving, copies/downloads, and phone layout.
+
+
+## Project report
+
+The standalone 2026 project report is published at `/report/` through the same GitHub Pages deployment. It documents the workshop sequence, eight course design accounts, five December follow-up responses, lessons, evidence limits, and proposed next steps. The report links back to the studio; About and the footer link to the report. The original Berkeley-hosted site stays available. See report/README.md for maintenance and source notes.

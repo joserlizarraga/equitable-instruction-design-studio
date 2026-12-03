@@ -1,0 +1,46 @@
+{
+  "M1": {
+    "title": "Week 1 workshop memo",
+    "detail": "July 8, 2026 · community, existing faculty strengths, student perspectives, and support needs."
+  },
+  "M2": {
+    "title": "Week 2 workshop memo",
+    "detail": "July 15, 2026 · meaningful collaboration, interdependence, trust, rubrics, and redesign proposals."
+  },
+  "M3": {
+    "title": "Week 3 workshop memo",
+    "detail": "July 22, 2026 · creativity, audience, multimodal assessment, scaffolding, and feasible refinement."
+  },
+  "M4": {
+    "title": "Week 4 workshop memo",
+    "detail": "July 29, 2026 · course cohesion, purposeful bCourses use, access, and sustaining support."
+  },
+  "M5": {
+    "title": "Cross-artifact analysis memo",
+    "detail": "July 2026 · interpretation of baseline strengths and redesigns across the first three weeks. Explicitly notes the lack of implementation data."
+  },
+  "I1": {
+    "title": "Early post-workshop interview synthesis",
+    "detail": "August 2026 · early accounts of application, peer learning, scaffolding, and continued support needs; not a complete evaluation of the cohort."
+  },
+  "A1": {
+    "title": "Reading-reflection assignment, earlier and revised versions",
+    "detail": "Faculty-submitted course artifact · identifying details generalized in this case."
+  },
+  "A2": {
+    "title": "Revised discussion and audience-focused project assignments",
+    "detail": "Faculty-submitted course artifacts · requirements paraphrased and disciplinary details generalized."
+  },
+  "A3": {
+    "title": "Multimodal evidence-and-reflection assignment",
+    "detail": "Faculty-submitted assignment and rubric · source evaluation, multiple formats, and alternate-context guidance."
+  },
+  "A4": {
+    "title": "Visual-inquiry project, earlier and revised versions",
+    "detail": "Faculty-submitted course artifact · individual reflection and revised staged team inquiry."
+  },
+  "A5": {
+    "title": "Collaborative progress-report plan",
+    "detail": "Faculty-submitted design plan · periodic, manageable reflection on a longer project."
+  }
+}

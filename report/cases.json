@@ -1,0 +1,402 @@
+[
+  {
+    "id": "shared-reading",
+    "topic": "Collaboration",
+    "title": "Make peers’ thinking necessary",
+    "subtitle": "Individual reading reflections become a shared interpretation.",
+    "kind": "Documented redesign",
+    "time": "Recurring activity",
+    "mode": "In person or online",
+    "lead": "A shared discussion space held individual responses. The revised assignment asks a group to develop a synthesis that changes through engagement with its members’ ideas.",
+    "beforeLabel": "Earlier assignment",
+    "afterLabel": "Revised assignment",
+    "before": "Students contributed individual interpretations to a shared weekly discussion space, using writing, audio, video, or a visual response. The revised version retains individual preparation and adds a collective synthesis.",
+    "after": "Students prepare individual reflections, then develop a shared synthesis with evidence from the readings. The instructions name ways to extend, complicate, connect, and apply a peer’s thinking. Individual reflections remain visible alongside the collective work.",
+    "rationale": "The redesign makes collaboration an intellectual requirement. Students must decide how different interpretations relate, rather than simply divide a task or assemble separate paragraphs. It also retains individual preparation and makes cultural and emotional resonance part of interpretation.",
+    "sequence": [
+      "Prepare an individual interpretation grounded in the readings.",
+      "Bring interpretations together and identify common themes, differences, and tensions.",
+      "Use a peer’s idea to develop a new connection or complicate an initial claim.",
+      "Produce a shared synthesis with citations and a question the group has not resolved.",
+      "Retain individual reflections and use the synthesis to open the next class discussion."
+    ],
+    "artifact": "Prepare your own interpretation before meeting. As a group, explain the readings’ central ideas and one unresolved tension. Show how a member’s contribution changed or extended the group’s interpretation. Include evidence from the readings and a connection to practice, policy, power, or lived experience.",
+    "artifactLabel": "Paraphrased assignment extract",
+    "equity": [
+      "Individual preparation creates an entry point before a fast-paced group discussion.",
+      "Named discussion moves make the hidden expectations of academic collaboration more visible.",
+      "A shared product needs a process for retaining minority interpretations rather than automatically treating agreement as success."
+    ],
+    "tension": "For adaptation, agree together on group decision-making, the visibility of different contributions, and routes for addressing disagreement. A shared synthesis can preserve a useful difference in interpretation rather than require consensus.",
+    "evidence": "The reviewed assignment includes both earlier and revised versions. The artifact-analysis memo interprets the change as a move toward interdependence. These materials do not establish improved student learning after implementation.",
+    "sources": [
+      "A1",
+      "M2",
+      "M5"
+    ],
+    "prompts": [
+      "What valued practice would you retain as you adapt this design?",
+      "Whose interpretations, languages, and experiences shape the synthesis, and how can a less dominant interpretation stay visible?",
+      "What evidence would students and instructors examine together to understand what the shared task made possible?"
+    ],
+    "template": "collaboration",
+    "tags": [
+      "reading",
+      "discussion",
+      "synthesis",
+      "shared documents",
+      "participation"
+    ],
+    "strengths": "The earlier assignment already invited engagement with readings, lived experience, power, and policy through several response formats. The revision builds on those commitments by adding a shared interpretive task."
+  },
+  {
+    "id": "fishbowl",
+    "topic": "Participation",
+    "title": "Give listening an intellectual role",
+    "subtitle": "A fishbowl makes observation part of the learning task.",
+    "kind": "Documented redesign",
+    "time": "One class meeting",
+    "mode": "In person or synchronous online",
+    "lead": "A revised discussion activity gives the students outside the conversation specific work to do, then brings their observations back into the dialogue.",
+    "beforeLabel": "Design question",
+    "afterLabel": "Revised design",
+    "before": "How can a discussion make several forms of participation consequential? The early interview synthesis describes an instructor extending a discussion activity into a scaffolded fishbowl. An earlier prompt was not reviewed for direct comparison.",
+    "after": "A small group reviews instructor-provided questions and leads the discussion. Observers track key ideas, questions, and emerging insights on a form. They then enter the conversation to extend, question, or offer alternative interpretations.",
+    "rationale": "The activity gives speaking and listening different but connected intellectual purposes. An observation form and a planned return to the conversation make the outer circle consequential. The instructor is also making expectations visible before students begin.",
+    "sequence": [
+      "Give discussants time to prepare using shared questions.",
+      "Ask the inner group to analyze evidence and build on one another’s reasoning.",
+      "Ask observers to record key ideas, questions, and connections.",
+      "Bring observers into the conversation to extend or complicate the discussion.",
+      "Use the observation record to identify what the class should revisit."
+    ],
+    "artifact": "While you listen, record an idea a discussant developed, the evidence used, and a question it raises. When the conversation opens, use your record to connect ideas, offer an alternative perspective, or ask a question that advances the group’s understanding.",
+    "artifactLabel": "Adaptable observer prompt, based on the revised activity",
+    "equity": [
+      "Observation is treated as substantive participation, rather than absence of participation.",
+      "Preparation time and visible prompts support students who need time to formulate a response.",
+      "Plan ways to contribute in writing and rotate roles so access does not depend on rapid public speech."
+    ],
+    "tension": "When adapting the activity, plan role rotation and accessible ways to prepare, observe, and contribute. Students can help identify what each role makes possible; public speech should not become the sole evidence of intellectual engagement.",
+    "evidence": "A revised assignment specifies preparation, a student-led discussion, active observers, an observation form, and a follow-up conversation. An early interview synthesis describes the instructor’s increased attention to scaffolding. No classroom outcome is established here.",
+    "sources": [
+      "A2",
+      "M5",
+      "I1"
+    ],
+    "prompts": [
+      "What existing discussion practices and student knowledge would you build on?",
+      "How are listening, writing, multilingual expression, and speaking recognized, and who can influence those expectations?",
+      "What preparation, access arrangements, and teaching-team support make the roles workable?"
+    ],
+    "template": "observer",
+    "tags": [
+      "fishbowl",
+      "discussion",
+      "listening",
+      "roles",
+      "access"
+    ],
+    "strengths": "The instructor connects discussion with research, professional practice, and students’ experiences. The revised structure gives both dialogue and attentive listening visible intellectual purposes."
+  },
+  {
+    "id": "comparative-analysis",
+    "topic": "Collaboration",
+    "title": "Design a reason to work together",
+    "subtitle": "Comparing different contexts reveals assumptions that one analysis may miss.",
+    "kind": "Workshop proposal",
+    "time": "Assignment sequence",
+    "mode": "In person or online",
+    "lead": "In a workshop discussion, an instructor proposed turning an individual analysis into a comparative task in which each student brings knowledge the other does not have.",
+    "beforeLabel": "Starting assignment, as described",
+    "afterLabel": "Proposed revision",
+    "before": "Each student analyzes one organization using their own knowledge of that setting.",
+    "after": "Partners analyze different organizations and compare interpretations. Each contributes context-specific knowledge. An interview with someone in a different organizational position was discussed as a way to complicate a student’s initial account.",
+    "rationale": "Interdependence is built into the knowledge available to each participant. The comparison can surface assumptions that remain invisible when someone works only within a familiar setting. The learning goal provides a reason for collaboration.",
+    "sequence": [
+      "Develop an initial analysis of a familiar context.",
+      "Exchange analyses with someone who knows a contrasting context.",
+      "Identify which claims travel and which depend on local conditions.",
+      "Use another perspective or interview to test an assumption.",
+      "Explain a comparative insight and how the partner’s knowledge made it possible."
+    ],
+    "artifact": "Identify a claim that seemed persuasive in your initial analysis. Compare it with your partner’s setting. Explain what still holds, what needs qualification, and what you now understand that neither separate analysis made visible.",
+    "artifactLabel": "New adaptation prompt based on the workshop proposal",
+    "equity": [
+      "The task recognizes students as holders of different contextual knowledge.",
+      "An individual starting analysis preserves preparation before group negotiation.",
+      "Offer equivalent source-based contexts when access to organizations or interviewees is uneven."
+    ],
+    "tension": "Comparisons benefit from shared analytic questions and attention to histories and power within each setting. Preserve the possibility that contexts differ in ways that should not be collapsed into one account.",
+    "evidence": "The Week 2 memo records the redesign proposal. An early interview synthesis later describes comparative analysis as a concrete direction in the instructor’s redesign. A final assignment and student work were not reviewed for this case.",
+    "sources": [
+      "M2",
+      "I1"
+    ],
+    "prompts": [
+      "What knowledge and analytic practices do participants already bring?",
+      "Whose account of each organization is represented, and whose authority or perspective might a comparison overlook?",
+      "How could partners explain what they learned through the comparison and where it remains partial?"
+    ],
+    "template": "collaboration",
+    "tags": [
+      "interdependence",
+      "comparison",
+      "analysis",
+      "peer learning"
+    ],
+    "strengths": "The instructor builds on students’ knowledge of organizational settings and an existing analytic assignment. The proposed comparison treats that contextual knowledge as a resource for collective interpretation."
+  },
+  {
+    "id": "evidence-across-modes",
+    "topic": "Assessment",
+    "title": "Keep the reasoning; open the format",
+    "subtitle": "Different forms of expression share a common intellectual task.",
+    "kind": "Documented assignment",
+    "time": "Assignment sequence",
+    "mode": "In person or online",
+    "lead": "An assignment combines a comparative evidence table with a reflection students can communicate through several formats. The requirements for evidence and interpretation remain visible.",
+    "beforeLabel": "Question raised in the workshop",
+    "afterLabel": "Documented design",
+    "before": "How do different formats become supported pathways for rigorous inquiry? Faculty discussed how examples, practice, assessment expectations, and students’ histories with academic genres shape the choices available to them. This is a workshop question, not a verified earlier version of the assignment.",
+    "after": "All students locate and evaluate data, cite their sources, compare patterns, and connect evidence to course ideas and experience. They can express the reflection through a concept map, visual essay, audio, narrated slides, or writing. The prompt also addresses missing data and offers an alternate context when personal records are unavailable.",
+    "rationale": "The design separates the intellectual function from the product format. Flexibility becomes more substantive when students know which reasoning and evidence must travel across all modes, and when access to personal data is not a prerequisite.",
+    "sequence": [
+      "Locate and evaluate evidence about comparable settings.",
+      "Document missing information and the limits of available sources.",
+      "Identify patterns and connect them to course concepts.",
+      "Consider how data and dominant accounts can obscure histories or lived experience.",
+      "Choose a supported format that communicates the analysis and credits the evidence."
+    ],
+    "artifact": "Across every format, show where your evidence came from, explain a pattern and an unexpected finding, connect your interpretation to course ideas, and discuss what the available data cannot tell us. If information is unavailable, explain where you looked and how that limits the analysis.",
+    "artifactLabel": "Paraphrased requirements across formats",
+    "equity": [
+      "An alternate context makes the task possible when personal records are inaccessible or not appropriate to disclose.",
+      "Credited evidence and conceptual interpretation matter across modes.",
+      "Students need examples, practice, accessible formats, and realistic workload expectations before unfamiliar modes become usable choices."
+    ],
+    "tension": "When adapting format choices, connect common reasoning criteria with examples, practice, access, and realistic production time. Students’ use of a familiar format is meaningful information about the conditions of choice, rather than evidence of limited creativity.",
+    "evidence": "The assignment and rubric specify source evaluation, citation, reflection, missing-data guidance, and multiple formats. The artifact memo interprets this as flexibility with maintained rigor. There is no verified earlier version or outcome comparison.",
+    "sources": [
+      "A3",
+      "M3",
+      "M5"
+    ],
+    "prompts": [
+      "Which existing forms of reasoning and expression do you and your students want to preserve?",
+      "Whose knowledge counts as evidence, and how can lived experience question an official dataset or dominant account?",
+      "How will students help assess whether different formats offer comparable access, support, and intellectual opportunity?"
+    ],
+    "template": "assessment",
+    "tags": [
+      "multimodal",
+      "rubric",
+      "evidence",
+      "choice",
+      "creativity"
+    ],
+    "strengths": "The assignment joins careful evidence use with lived experience, multiple forms of expression, and an alternate context when personal records are unavailable. These are substantive faculty design commitments to retain."
+  },
+  {
+    "id": "visual-inquiry",
+    "topic": "Assessment",
+    "title": "Turn individual images into shared inquiry",
+    "subtitle": "A visual reflection develops into a staged collaborative investigation.",
+    "kind": "Documented redesign",
+    "time": "Extended project",
+    "mode": "Blended or in person",
+    "lead": "An earlier image-and-reflection assignment became a longer team project connecting observations, research literature, interpretation, and communication.",
+    "beforeLabel": "Earlier assignment",
+    "afterLabel": "Revised assignment",
+    "before": "Students individually collected images, wrote a reflective narrative connecting the images to course themes, and contributed an image to a class gallery.",
+    "after": "Teams build on individual image collection and reflection to develop shared themes, an annotated bibliography, a problem statement, questions, a methods account, and findings communicated through an infographic and presentation. The revised artifact explicitly requests an accessibility check.",
+    "rationale": "The redesign embeds collaboration throughout the project. Students connect lived observations to scholarship and explain how they arrived at an interpretation. The visual product has an analytic purpose, rather than serving as decoration.",
+    "sequence": [
+      "Collect images and develop individual interpretations of an educational setting.",
+      "Compare reflections and negotiate a shared focus, including themes of identity, language, power, or belonging.",
+      "Use a literature review to refine the problem and questions.",
+      "Explain the collection and interpretation process.",
+      "Present evidence and findings in an accessible visual account, then discuss them with peers."
+    ],
+    "artifact": "Begin with individual observations. As a team, identify a theme that connects and complicates those observations. Use scholarship to develop a question, explain your process, and communicate what your evidence supports. Include an accessibility check of the materials you share.",
+    "artifactLabel": "Paraphrased project sequence",
+    "equity": [
+      "The original and revised artifacts offer help securing a camera for students who do not have access to one.",
+      "Individual reflections make different experiences visible before a team establishes its interpretation.",
+      "Plan image permissions, accessible descriptions, and ways to avoid requiring personal disclosure when adapting the activity."
+    ],
+    "tension": "A longer inquiry brings opportunities for shared interpretation alongside decisions about time, feedback, group authority, and accessible production. Agree on a feasible scope and recognize the work of sustaining the collaboration. The reviewed sources do not establish community co-design.",
+    "evidence": "Both earlier and revised assignment versions were reviewed. They show a change in structure and expected products. The artifact memo describes the move toward sustained inquiry. Implementation and student learning outcomes remain unverified in these sources.",
+    "sources": [
+      "A4",
+      "M3",
+      "M5"
+    ],
+    "prompts": [
+      "Which strengths of the individual reflection should remain visible within the shared inquiry?",
+      "Who decides what an image means, and how will participants address consent, representation, and differences in interpretation?",
+      "What time, equipment, access expertise, and feedback support can the department or teaching team provide?"
+    ],
+    "template": "checkpoint",
+    "tags": [
+      "photovoice",
+      "images",
+      "inquiry",
+      "project",
+      "scaffolding",
+      "research"
+    ],
+    "strengths": "The earlier assignment already combined visual interpretation, reflective writing, questions of identity and belonging, and support for camera access. The revised team inquiry extends those resources into a sustained research sequence."
+  },
+  {
+    "id": "knowledge-translation",
+    "topic": "Assessment",
+    "title": "Let the audience shape the product",
+    "subtitle": "A staged project translates research into a useful resource.",
+    "kind": "Documented redesign",
+    "time": "Extended project",
+    "mode": "In person or online",
+    "lead": "A submitted project plan asks students to select a meaningful question and audience, review evidence, plan a communication approach, and revise a resource through feedback.",
+    "beforeLabel": "Contrast stated in the artifact",
+    "afterLabel": "Revised design",
+    "before": "A conventional academic presentation addresses an instructor or classmates. The revised artifact contrasts its public-facing resource with that format, but a complete earlier version was not reviewed.",
+    "after": "Teams identify an audience and rationale, complete a needs assessment and evidence review, develop a knowledge-translation plan, draft a resource, receive peer feedback, and revise. Possible formats include a guide, infographic, leaflet, or short video.",
+    "rationale": "The audience’s needs help determine the format, language, and organization of the work. Students must make research understandable and useful while preserving its meaning. Intermediate submissions make complex work more manageable.",
+    "sequence": [
+      "Propose a question and identify who could use an answer.",
+      "Review relevant research and audience needs.",
+      "Explain the audience’s priorities and choose an appropriate format.",
+      "Draft a resource and seek feedback on accuracy and usability.",
+      "Revise and explain how the design supports its intended use."
+    ],
+    "artifact": "Who needs this information, and what could they do with it? Explain their likely questions and prior knowledge. Select a format that fits that use. Show how the research informs the resource, then revise the draft using feedback.",
+    "artifactLabel": "Paraphrased project requirements",
+    "equity": [
+      "Audience-appropriate language and accessibility become design requirements.",
+      "Staged submissions provide opportunities to receive support before a final product.",
+      "A community-facing resource and a community-partnered project involve different relationships and should be described accurately."
+    ],
+    "tension": "When partnership is the purpose, negotiate with the people involved how the question, product, and criteria will be defined. A community-facing resource is also a legitimate design; describe its relationship accurately and avoid assigning an audience a need or a voice it has not expressed.",
+    "evidence": "A submitted revised assignment specifies proposal, evidence review, communication planning, draft, peer feedback, and final revision. The artifact memo specifically cautions against overstating community partnership. No impact on the intended audience is documented here.",
+    "sources": [
+      "A2",
+      "M3",
+      "M5"
+    ],
+    "prompts": [
+      "Which existing commitments to disciplinary rigor and consequential work would you build on?",
+      "Who has authority to define the question, the product’s usefulness, and how people are represented?",
+      "How will feedback and institutional support enable a reciprocal relationship without creating unrecognized labor?"
+    ],
+    "template": "audience",
+    "tags": [
+      "authentic assessment",
+      "audience",
+      "community",
+      "feedback",
+      "scaffolding"
+    ],
+    "strengths": "The instructor connects research rigor with meaningful communication for audiences beyond the classroom. The staged design gives students and instructors several opportunities to develop and revisit those purposes."
+  },
+  {
+    "id": "course-navigation",
+    "topic": "Course design",
+    "title": "Choose the structure your course needs",
+    "subtitle": "Purposeful bCourses use can look different across modalities.",
+    "kind": "Reported teaching practice",
+    "time": "Course structure",
+    "mode": "In person or online",
+    "lead": "An instructor compared a sequenced online course with a more minimal in-person course site. The workshop used this comparison to question the idea of one ideal platform configuration.",
+    "beforeLabel": "In an in-person course",
+    "afterLabel": "In an online course",
+    "before": "The site primarily holds readings, slides, the syllabus, and assignment submissions. Most interaction occurs during class.",
+    "after": "Weekly modules bring together readings, recordings, interviews, and checks for understanding. Content is released in a sequence to support preparation for synchronous meetings. The instructor described later opening modules to allow catch-up work.",
+    "rationale": "The course format and intended learning activity determine the platform’s role. The broader memo connects coherent navigation with reduced searching, additional processing time, predictability, and instructional care. These are design interpretations, not measured effects in this case.",
+    "sequence": [
+      "Identify what students need to do before, during, and after a class meeting.",
+      "Decide which parts need an online pathway and which are supported elsewhere.",
+      "Give materials consistent, meaningful locations and names.",
+      "Test the pathway from a learner’s perspective.",
+      "Review how sequencing affects catch-up, accommodations, and pacing."
+    ],
+    "artifact": "For one week, gather the purpose, materials, activity, submission instructions, and route to help in a predictable place. Ask a learner to find the next task without instructor explanation. Revise the points where the pathway breaks down.",
+    "artifactLabel": "New adaptation activity informed by the workshop memo",
+    "equity": [
+      "A predictable site can offer another way to revisit a fast-paced live class.",
+      "More features do not automatically mean more access; maintenance and student effort matter.",
+      "Release rules require care because students’ schedules and access needs differ."
+    ],
+    "tension": "Faculty raised substantive questions about privacy, surveillance, vendor dependence, and support. Keep those questions within course design decisions, together with disabled learners’ expertise and shared institutional responsibility for access.",
+    "evidence": "The Week 4 memo records an instructor’s comparison of existing practices and faculty discussion of navigation. An early interview synthesis describes deliberate minimalism for an in-person course. This case is a comparison, not a before-and-after redesign or accessibility audit.",
+    "sources": [
+      "M4",
+      "I1"
+    ],
+    "prompts": [
+      "What does the existing course environment already make possible, and what role should its online space play?",
+      "Whose schedules, ways of participating, access practices, and privacy priorities shape the pathway?",
+      "What can students, faculty, staff, and campus support partners examine and maintain together?"
+    ],
+    "template": "navigation",
+    "tags": [
+      "bCourses",
+      "Canvas",
+      "navigation",
+      "accessibility",
+      "modules",
+      "care"
+    ],
+    "strengths": "The instructor uses professional judgment to configure bCourses differently across modalities. The comparison makes deliberate choices visible without positioning a fuller or more customized site as inherently better teaching."
+  },
+  {
+    "id": "contextual-rubric",
+    "topic": "AI and judgment",
+    "title": "Bring a generic rubric back to the course",
+    "subtitle": "An AI-generated starting point becomes a question of pedagogical judgment.",
+    "kind": "Redesign described in memo",
+    "time": "Assignment review",
+    "mode": "Any modality",
+    "lead": "The artifact-analysis memo describes an instructor revising a generic AI-generated collaboration rubric around the actual commitments of a course.",
+    "beforeLabel": "Starting point described in the memo",
+    "afterLabel": "Revision described in the memo",
+    "before": "The generated rubric emphasized broad categories such as communication, contribution, and professionalism.",
+    "after": "The instructor revised the criteria toward listening, critical empathy, dialogue, coalition-building, and collective aspirations. A separate progress-report plan offered a lighter way for teams to reflect on work in progress.",
+    "rationale": "A plausible-looking rubric can still evaluate the wrong things. The documented design move is to make a generic draft answer to the course’s intellectual and ethical purposes. AI is part of the drafting history; faculty judgment determines what is worth assessing.",
+    "sequence": [
+      "Name the learning and relational purposes of the collaborative task.",
+      "Examine each generic criterion for fit and hidden assumptions.",
+      "Replace vague categories with practices students can recognize.",
+      "Use formative checkpoints to discuss collaboration while it is happening.",
+      "Ask whether the criteria support feedback or primarily invite point optimization."
+    ],
+    "artifact": "When a student listens, complicates an assumption, or helps the group work across disagreement, what would that look like? Name the practice, explain its purpose, and describe the evidence students and instructors could use to discuss it.",
+    "artifactLabel": "New rubric-review prompt based on the documented revision",
+    "equity": [
+      "Generic professionalism criteria may obscure the course’s values and expectations.",
+      "Clear descriptions can support students entering from different academic contexts.",
+      "Making collaboration assessable requires care about whose speech styles and contributions are recognized."
+    ],
+    "tension": "Faculty discussed several relationships between descriptive criteria, feedback, ungrading, and numeric scores. Adaptation can preserve this professional deliberation while inviting students to examine whose contributions the criteria recognize.",
+    "evidence": "The artifact-analysis memo describes the generic-to-contextual revision. A progress-report plan was also reviewed. The original and revised rubric files were not independently compared for this case, and the evidence does not establish student outcomes.",
+    "sources": [
+      "M2",
+      "M5",
+      "A5"
+    ],
+    "prompts": [
+      "Which disciplinary and ethical commitments already guide your feedback?",
+      "Whose ways of speaking, listening, and working are recognized by the criteria, and who can question those criteria?",
+      "How will students and the teaching team interpret examples together before a final assessment?"
+    ],
+    "template": "assessment",
+    "tags": [
+      "AI",
+      "rubric",
+      "judgment",
+      "feedback",
+      "collaboration",
+      "ungrading"
+    ],
+    "strengths": "The instructor uses course knowledge and ethical judgment to interpret and revise a generated draft. Listening, empathy, dialogue, and collective purposes guide the criteria rather than a tool’s default categories."
+  }
+]
