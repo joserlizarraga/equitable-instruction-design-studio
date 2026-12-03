@@ -8,7 +8,7 @@ const fields = [
 ];
 const storageKey = 'eid-teaching-studio-v1';
 let state = {focus:'own',notes:{},examples:[]};
-let canSave = true, saveTimer, toastTimer, activePlanTab = 'idea', activeExample = 'discussion', copyOpener = null;
+let canSave = true, saveTimer, toastTimer, activePlanTab = 'idea', activeExample = 'discussion', activePageView = 'example', copyOpener = null;
 const escapeHTML = text => String(text).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 try {
   const previous = JSON.parse(localStorage.getItem(storageKey) || 'null');
@@ -64,6 +64,18 @@ function setPlanTab(id,focus) {
   for(const key of ids) $('plan-' + key).hidden = key !== id;
   if(focus) $('tab-' + id).focus();
 }
+function pageHTML() {
+  const ex = EXAMPLES[activeExample];
+  return activePageView === 'template' ? ex.html : ex.workedHtml;
+}
+function setPageView(view) {
+  activePageView = view === 'template' ? 'template' : 'example';
+  $('view-example').setAttribute('aria-pressed',String(activePageView === 'example'));
+  $('view-template').setAttribute('aria-pressed',String(activePageView === 'template'));
+  $('page-view-note').textContent = activePageView === 'example' ? 'A complete illustration. Review the question, timing, materials, and access arrangements before using it.' : 'A blank structure for your own version. Replace the text in square brackets before using it.';
+  $('student-page').innerHTML = pageHTML();
+  $('html-code').value = pageHTML();
+}
 function renderExample(id,focus) {
   if(!Object.hasOwn(EXAMPLES,id)) return;
   activeExample = id;
@@ -73,11 +85,27 @@ function renderExample(id,focus) {
     button.setAttribute('aria-selected',String(selected)); button.tabIndex = selected ? 0 : -1;
   });
   $('example-panel').setAttribute('aria-labelledby','example-tab-' + id);
-  $('example-explanation').innerHTML = '<p class="example-label">' + escapeHTML(ex.label) + '</p><h3>' + escapeHTML(ex.title) + '</h3><h4>A familiar starting point</h4><p>' + escapeHTML(ex.familiar) + '</p><h4>A change to try</h4><p>' + escapeHTML(ex.tryText) + '</p><h4>Why try it?</h4><p>' + escapeHTML(ex.why) + '</p><p class="example-tip">' + escapeHTML(ex.check) + '</p>';
-  $('student-page').innerHTML = ex.html;
-  $('html-code').value = ex.html;
+  $('route-outcome').textContent = ex.result;
+  $('example-explanation').innerHTML = '<p class="example-label">' + escapeHTML(ex.label) + '</p><h3>' + escapeHTML(ex.title) + '</h3><h4>A change to try</h4><p>' + escapeHTML(ex.tryText) + '</p><h4>Why try it?</h4><p>' + escapeHTML(ex.why) + '</p><div class="before-use"><h4>Before you use it</h4><ul>' + ex.beforeUse.map(text => '<li>' + escapeHTML(text) + '</li>').join('') + '</ul></div>';
   $('example-source').textContent = ex.source;
+  setPageView('example');
   if(focus) $('example-tab-' + id).focus();
+}
+function setRouteURL(id,showExamples=false) {
+  const url = new URL(window.location.href);
+  if(Object.hasOwn(EXAMPLES,id)) url.searchParams.set('activity',id);
+  else url.searchParams.delete('activity');
+  if(showExamples) url.hash = 'examples';
+  window.history.replaceState(null,'',url);
+}
+function chooseRoute(id,{scroll=false,focusTab=false}={}) {
+  if(!Object.hasOwn(EXAMPLES,id)) return;
+  collect(); state.focus = id; $('focus').value = id;
+  updateHints(); renderExample(id,focusTab); persist(); setRouteURL(id,scroll);
+  if(scroll) {
+    $('examples').scrollIntoView({behavior:'auto',block:'start'});
+    $('examples-title').focus({preventScroll:true});
+  }
 }
 function useExample() {
   collect();
@@ -93,7 +121,7 @@ function useExample() {
     notify('Sample wording added to empty prompts. Your existing notes were kept. Edit anything to fit your course.');
   } else notify('Your draft already has notes in every prompt, so no words were changed. You can copy the example instructions instead.');
   setPlanTab('idea',false);
-  $('studio').scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',block:'start'});
+  $('studio').scrollIntoView({behavior:'auto',block:'start'});
   $('starting').focus({preventScroll:true});
 }
 function planText() {
@@ -125,9 +153,15 @@ function printPlan() {
   window.print();
 }
 function templateDocument(id) {
+  const label = activePageView === 'template' ? 'Blank template' : 'Worked example';
   return '<!doctype html>\n<html lang="en">\n<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escapeHTML(EXAMPLES[id].title) + '</title></head>\n<body>\n' +
-    '<p style="font-family:Arial,sans-serif;font-size:14px;color:#526373;">Editable template from Equitable Instruction by Design. Replace all text in square brackets before using this page with students.</p>\n' +
-    EXAMPLES[id].html + '\n</body>\n</html>\n';
+    '<p style="font-family:Arial,sans-serif;font-size:14px;color:#526373;">' + label + ' from Equitable Instruction by Design. Review and edit the question, timing, materials, and access arrangements for your course before sharing this page with students.</p>\n' +
+    pageHTML() + '\n</body>\n</html>\n';
+}
+function downloadCurrentPage() {
+  const suffix = activePageView === 'template' ? '-page-template.html' : '-worked-example.html';
+  download(activeExample + suffix,templateDocument(activeExample),'text/html');
+  notify('The page shown above was downloaded. Review and edit it for your course.');
 }
 function switchWithKeys(event,ids,current,callback) {
   let index = ids.indexOf(current);
@@ -140,21 +174,26 @@ function switchWithKeys(event,ids,current,callback) {
 }
 document.querySelectorAll('[data-plan-tab]').forEach(button => button.addEventListener('click',() => setPlanTab(button.dataset.planTab,false)));
 document.querySelectorAll('[data-go-tab]').forEach(button => button.addEventListener('click',() => setPlanTab(button.dataset.goTab,true)));
-document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click',() => renderExample(button.dataset.example,false)));
+document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click',() => chooseRoute(button.dataset.example)));
+document.querySelectorAll('[data-start]').forEach(link => link.addEventListener('click',event => {event.preventDefault();chooseRoute(link.dataset.start,{scroll:true});}));
+$('view-example').addEventListener('click',() => setPageView('example'));
+$('view-template').addEventListener('click',() => setPageView('template'));
+$('download-page').addEventListener('click',downloadCurrentPage);
+$('set-next-step').addEventListener('click',() => {setPlanTab('next',false);$('next').focus();});
 document.querySelector('.plan-tabs').addEventListener('keydown',event => switchWithKeys(event,['idea','try','next'],activePlanTab,setPlanTab));
-document.querySelector('.example-tabs').addEventListener('keydown',event => switchWithKeys(event,['discussion','assignment','week'],activeExample,renderExample));
+document.querySelector('.example-tabs').addEventListener('keydown',event => switchWithKeys(event,['discussion','assignment','week'],activeExample,(id,focus) => chooseRoute(id,{focusTab:focus})));
 $('plan-form').addEventListener('submit',event => event.preventDefault());
 $('plan-form').addEventListener('input',() => {
   collect(); renderPlan(); clearTimeout(saveTimer); saveTimer = setTimeout(persist,350);
 });
-$('focus').addEventListener('change',() => {state.focus = $('focus').value; updateHints(); if(Object.hasOwn(EXAMPLES,state.focus)) renderExample(state.focus,false); persist();});
+$('focus').addEventListener('change',() => {state.focus = $('focus').value; updateHints(); if(Object.hasOwn(EXAMPLES,state.focus)) renderExample(state.focus,false); setRouteURL(state.focus); persist();});
 $('use-example').addEventListener('click',useExample);
 $('download-plan').addEventListener('click',() => {download('my-teaching-design-plan.txt',planText()); persist(); notify('Your plan was downloaded as an editable text file.');});
 $('copy-plan').addEventListener('click',() => copyText(planText(),'Plan copied. Paste it into a document or message to share it.'));
 $('print-plan').addEventListener('click',printPlan);
-$('copy-instructions').addEventListener('click',() => copyText($('student-page').innerText,'Student instructions copied. Replace the text in square brackets before using them.'));
-$('copy-html').addEventListener('click',() => copyText(EXAMPLES[activeExample].html,'Page HTML copied. Paste it into the HTML view of a new Canvas page.'));
-$('download-html').addEventListener('click',() => {download(activeExample + '-page-template.html',templateDocument(activeExample),'text/html');notify('Editable page template downloaded.');});
+$('copy-instructions').addEventListener('click',() => copyText($('student-page').innerText,'The instructions shown above were copied. Review and edit them for your course.'));
+$('copy-html').addEventListener('click',() => copyText(pageHTML(),'The page shown above was copied as HTML. Paste it into the HTML view of a new Canvas page.'));
+$('download-html').addEventListener('click',downloadCurrentPage);
 $('copy-review').addEventListener('click',() => copyText('FEEDBACK ON THE TEACHING DESIGN STUDIO\n\nTry the resource with a real course or activity in mind, before reading the background.\n\n1. What did you expect this resource to help you do, and where did you begin?\n2. Which question, example, or button was unclear or hard to use?\n3. Did you leave with something you would use? What would make it more useful?\n\nSend feedback to the person who shared the resource with you. Planner notes are private to your browser.','Review questions copied.'));
 $('clear-plan').addEventListener('click',() => {$('clear-dialog').showModal(); $('cancel-clear').focus();});
 $('cancel-clear').addEventListener('click',() => $('clear-dialog').close());
@@ -178,6 +217,8 @@ $('main-nav').addEventListener('click',event => {
   if(event.target.closest('a')) {$('menu').setAttribute('aria-expanded','false');$('main-nav').classList.remove('open');}
 });
 window.addEventListener('pagehide',() => {collect();persist();});
+const requestedRoute = new URLSearchParams(window.location.search).get('activity');
+if(requestedRoute && Object.hasOwn(EXAMPLES,requestedRoute)) state.focus = requestedRoute;
 $('focus').value = state.focus;
 for(const [key] of fields) $(key).value = state.notes[key] || '';
 if(Object.hasOwn(EXAMPLES,state.focus)) activeExample = state.focus;

@@ -13,3 +13,9 @@ GitHub Pages publishes main from the repository root. Keep .nojekyll so the file
 The site has no analytics, external scripts, database, or form submission. Visitor notes are saved locally and are not collected. The working draft requests no search indexing, which is a discoverability preference, not access control.
 
 All sample pages and plans are new adaptations of ideas documented in the project. They are not private faculty assignments or evidence of improved student outcomes. Review course-specific content and access arrangements before using a template with students.
+
+## Clear paths to materials
+
+The page begins with three teaching tasks. Each leads to a complete worked example, a blank template, direct copying and page download, and optional adaptation in the planner. Activity links can include ?activity=discussion, ?activity=assignment, or ?activity=week. No questions are required. The project monogram is EIbD.
+
+Worked examples are newly authored illustrations, with course-specific review steps next to each one. Copy and download controls use the currently selected example or template. Run node prepare.mjs to regenerate all six standalone pages after editing them.
