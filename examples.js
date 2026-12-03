@@ -80,6 +80,27 @@ const EXAMPLES = {
     "workedHtml": "<div style=\"max-width:850px;font-family:Arial,sans-serif;font-size:16px;line-height:1.65;color:#172a3c\"><h2 style=\"color:#003262\">This week: reading a claim closely</h2>\n<p><strong>This week’s goal:</strong> Explain a claim, identify the evidence behind it, and compare your interpretation with a classmate’s.</p>\n<h3>Before class</h3><ul><li>Read the assigned text in this week’s module.</li><li>Choose one claim and mark two passages that help explain it.</li><li>Write a question you would like to discuss. Bring the reading and your notes.</li></ul>\n<h3>During class</h3><p>We will begin with time to write, compare interpretations with a partner, and develop a shared response. You can contribute through speech or writing.</p>\n<h3>After class</h3><p>Write about 150 words explaining how your interpretation developed. Use a passage from the reading and one idea from the class conversation. Submit it to this week’s reflection assignment before the next class meeting.</p>\n<h3>If you cannot attend</h3><p>Contact the teaching team about another way to take part in the comparison and reflection. The reading, preparation question, and follow-up task are all listed here.</p>\n<h3>Questions or help</h3><p>Use the course’s question space or office hours to ask about the work. Contact the teaching team directly if a reading, recording, or activity is difficult to access.</p>\n</div>"
   }
 };
+for(const id of ['discussion','assignment','week']) {
+  EXAMPLES[id].html = EID_TEMPLATES.activity(id,EXAMPLES[id].html);
+  EXAMPLES[id].workedHtml = EID_TEMPLATES.activity(id,EXAMPLES[id].workedHtml);
+}
+EXAMPLES.home = {
+  title:'A welcoming course landing page',short:'A course home page',label:'A clear starting point in bCourses',
+  starting:'I want students to know where to begin when they first open the course.',
+  goal:'Students can find the first task, understand how the course is organized, and ask for help.',
+  change:'Create a course home page with a welcome, first steps, learning goals, an expandable module map, and a clear route to support. Link to the actual course materials.',
+  access:'Keep first steps visible, use descriptive links and headings, and test the page with a keyboard and on a phone. Review any documents or media linked from the page.',
+  support:'Ask a colleague to follow the first steps as a student. Consult campus support about access barriers and bCourses setup.',
+  notice:'Ask students to find the next task and explain where they would ask a question. Note any point where they need extra direction.',
+  next:'Fill in the landing page template and test an unpublished version in bCourses Student View before the course opens.',
+  context:'My course home page',
+  tryText:'Give students one welcoming place to begin. Use the form to add your course details, preview the page, and copy the HTML into bCourses.',
+  why:'A course home page can make the first task, course structure, and route to help easier to find. Keep the amount of detail useful for your students.',
+  beforeUse:['Replace the sample content with your own course details.','Add the actual links to your syllabus and course modules.','Check the page in bCourses Student View, including keyboard navigation and linked materials.'],
+  result:'Your takeaway: a Berkeley-styled course home page you can fill in, preview, and copy into bCourses.',
+  source:'The worked example adapts the EIbD Faculty Fellows workshop landing page supplied by José R. Lizárraga. It keeps the welcome, design goals, four themes, and route to support while simplifying the layout. Descriptions of module work are new illustrative wording. It does not reproduce private course links, staff photos, or contact details. This is an editable page design, not a full course import or an evaluated intervention.',
+  html:EID_TEMPLATES.home(),workedHtml:EID_TEMPLATES.home(EID_TEMPLATES.homeExample)
+};
 const OWN_HINTS = {
   "starting": "I like the questions students raise. I want to find a way to bring more of those questions into our next activity.",
   "goal": "Students can use evidence to explain a question or interpretation they want the class to consider.",
@@ -89,3 +110,4 @@ const OWN_HINTS = {
   "notice": "I will look at a small piece of student work and ask what helped, what was unclear, and what we should change next time.",
   "next": "I will choose one upcoming activity and write a first version of the instructions this week."
 };
+

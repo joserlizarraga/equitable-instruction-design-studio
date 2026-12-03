@@ -1,10 +1,12 @@
 import fs from 'node:fs';
 import vm from 'node:vm';
-const examples=vm.runInNewContext(fs.readFileSync('examples.js','utf8')+'\nEXAMPLES;');
+const source=['template-design.js','examples.js'].map(path=>fs.readFileSync(path,'utf8')).join('\n');
+const {examples,templates}=vm.runInNewContext(source+'\n({examples:EXAMPLES,templates:EID_TEMPLATES});',{URL});
 for(const folder of ['templates','examples']) fs.mkdirSync(folder,{recursive:true});
 for(const [id,example] of Object.entries(examples)) for(const [folder,body] of [['templates',example.html],['examples',example.workedHtml]]) {
  const label=folder==='templates'?'Blank template':'Worked example';
- const text='<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+example.title+'</title></head><body>\n<p style="font-family:Arial,sans-serif;font-size:14px;color:#526373;">'+label+' from Equitable Instruction by Design. Review and edit the question, timing, materials, and access arrangements for your course before sharing this page with students.</p>\n'+body+'\n</body></html>\n';
+ const text=templates.documentHTML(example.title,body,label);
  fs.writeFileSync(folder+'/'+id+'.html',text);
 }
-console.log('Updated three worked examples and three blank templates.');
+console.log('Updated '+Object.keys(examples).length+' worked examples and '+Object.keys(examples).length+' blank templates.');
+
