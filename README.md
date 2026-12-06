@@ -32,4 +32,5 @@ Run `node prepare.mjs` followed by `node checks/templates.mjs`. The check verifi
 
 ## Project report
 
-The standalone 2026 project report is published at `/report/` through the same GitHub Pages deployment. It documents the workshop sequence, eight course design accounts, five December follow-up responses, lessons, evidence limits, and proposed next steps. The report links back to the studio; About and the footer link to the report. The original Berkeley-hosted site stays available. See report/README.md for maintenance and source notes.
+The standalone 2026 project report is published at `/report/` through the same GitHub Pages deployment. It documents the workshop sequence, eight course design accounts, six December follow-up responses, lessons, evidence limits, and proposed next steps. The report links back to the studio; About and the footer link to the report. The original Berkeley-hosted site stays available. See report/README.md for maintenance and source notes.
+

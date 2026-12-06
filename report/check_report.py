@@ -25,7 +25,12 @@ parsed = ReportCheck()
 parsed.feed(source)
 assert len(parsed.ids) == len(set(parsed.ids)), 'Duplicate IDs'
 assert set(parsed.targets + parsed.references) <= set(parsed.ids), 'Broken anchor or accessibility reference'
-assert len(re.findall(r'class="follow-card"', source)) == 5, 'Expected five follow-up accounts'
+assert len(re.findall(r'class="follow-card"', source)) == 6, 'Expected six follow-up accounts'
+assert 'All 6 Faculty Fellows responded' in source, 'Full-cohort coverage must be clear'
+assert 'id="follow-modules"' in source and 'easier to manage, update, and access' in source, 'The sixth account must be included'
+assert 'wants to reformat other course sites' in source, 'Future course changes must remain plans'
+assert 'December 2–4, 2026' in source and 'Report updated: December 6, 2026' in source
+assert not re.search(r'(?:five|Five|5) (?:December )?(?:follow-up responses|accounts|change descriptions)', source), 'Remove the previous response snapshot'
 assert len(re.findall(r'class="course-case"', source)) == 8, 'Expected eight documented design accounts'
 assert len(re.findall(r'class="lesson"', source)) == 5, 'Expected five lessons'
 assert 'Selected “not yet”' in source, 'The original response status must stay visible'
@@ -43,3 +48,4 @@ with tempfile.NamedTemporaryFile(mode='w', suffix='.js') as temporary:
     checked = subprocess.run(['node', '--check', temporary.name], capture_output=True, text=True)
     assert checked.returncode == 0, checked.stderr
 print('Passed: report anchors, accessibility references, account counts, status/observation fidelity, private-data exclusions, resource link, and JavaScript syntax.')
+

@@ -1,7 +1,8 @@
 {
-  "source": "Faculty Fellows teaching follow-up, December 2–3, 2026",
-  "responses": 5,
-  "selected_tried_or_adapted": 4,
+  "source": "Faculty Fellows teaching follow-up, December 2–4, 2026",
+  "report_updated": "December 6, 2026",
+  "responses": 6,
+  "selected_tried_or_adapted": 5,
   "selected_not_yet": 1,
   "status_note": "The not-yet response also described a landing-page navigation update. The original status is retained.",
   "coding_note": "Categories summarize the open-text change descriptions. Categories overlap; counts are mentions in responses, not measured student outcomes.",
@@ -17,11 +18,12 @@
     },
     {
       "label": "bCourses organization & navigation",
-      "responses": 3,
+      "responses": 4,
       "account_ids": [
         "follow-relevance",
         "follow-access",
-        "follow-landing"
+        "follow-landing",
+        "follow-modules"
       ]
     },
     {
