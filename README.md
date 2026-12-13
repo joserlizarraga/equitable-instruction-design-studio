@@ -1,6 +1,6 @@
 # Equitable Instruction by Design — Teaching Design Studio
 
-An interactive resource for instructors at the Berkeley School of Education. Choose a teaching topic, explore a concrete example, and make a plan for one change.
+An interactive resource for instructors at the Berkeley School of Education. Start with a teaching question, design one activity, or map a course. The three routes share examples, a private teaching plan, and portable pages for bCourses or Canvas.
 
 The planner updates as you write. Topic choices show matching sample answers and examples. Drafts stay in the visitor’s browser, with text download, clipboard copying, and printing. Examples include instructions and editable HTML pages for bCourses or Canvas.
 
@@ -14,9 +14,19 @@ The site has no analytics, external scripts, database, or form submission. Visit
 
 All sample pages and plans are new adaptations of ideas documented in the project. They are not private faculty assignments or evidence of improved student outcomes. Review course-specific content and access arrangements before using a template with students.
 
-## Clear paths to materials
+## Guided design and course planning
 
-The page begins with three teaching tasks. The bCourses path offers both a course home page and a weekly page. Each example has direct HTML/text copying, HTML download, and optional adaptation in the planner. Activity links can include ?activity=discussion, ?activity=assignment, ?activity=week, or ?activity=home. Add &view=template to open the editable view. No questions are required. The project monogram is EIbD.
+- `#guide` offers six situations and an original question. Each example has two editable learning goals. The five steps move from existing strengths to a goal, evidence of learning, participation and an activity or course map. `#guide-reading` opens the large-class example and `#guide-own` opens a blank inquiry.
+- `#course` opens a separate draft for purpose, goals, culminating work, modules, participation and support. The final step prepares the first weekly page and hands the map to the editable course home builder. Changes to an exported copy are independent of the map.
+- `#review` opens the faculty review prompts. Instructors may try an example without a course in mind.
+
+`situations.js` contains the illustrated teaching situations. `planning.js` transforms draft text into plans and student pages. `design.js` connects these routes to the existing planner and home builder. `design.css` styles the entrance and guided tools. When releasing changes, update the asset query strings in `index.html` together.
+
+The guide uses an independent `eid-inquiry-v1-<id>` browser draft per situation. The map uses `eid-course-map-v1`. Instructor observations and evidence notes belong to personal downloads. Student pages use only the selected student-facing fields. All prompts and samples work locally without AI requests or an account. No draft text is included in links.
+
+## Direct paths to materials
+
+Direct links below the three starting points open a discussion, assignment, weekly page, or course home page. Each example has direct HTML/text copying, HTML download, and optional adaptation in the planner. Activity links can include ?activity=discussion, ?activity=assignment, ?activity=week, or ?activity=home. Add &view=template to open the template view. No questions are required. The project monogram is EIbD.
 
 Worked examples are newly authored illustrations, with course-specific review steps next to each one. The course-home example adapts the supplied EIbD workshop page without private links, photos, or contacts. Copy and download controls use the currently selected example or template. Run node prepare.mjs to regenerate all eight standalone pages after editing them.
 
@@ -26,6 +36,8 @@ Course-page exports use inline styles, actual anchor links, and native details/s
 
 
 ## Checks
+
+Run `node checks/planning.mjs` to verify all 36 scenario paths, draft restoration, custom questions, first-week defaults, escaping and separation of instructor notes from student pages.
 
 Run `node prepare.mjs` followed by `node checks/templates.mjs`. The check verifies all eight generated pages, working anchor targets, escaping of custom text, accepted and rejected URLs, and exclusion of private reference assets and executable HTML. Browser QA also covers the live form, keyboard controls, module changes, browser saving, copies/downloads, and phone layout.
 

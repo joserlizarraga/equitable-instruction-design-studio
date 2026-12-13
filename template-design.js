@@ -74,5 +74,11 @@ const EID_TEMPLATES = (() => {
   function documentHTML(title,body,label='Course page') {
     return '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>' + escape(title) + '</title></head><body style="margin:0;padding:20px;background:#f2f4f8;">\n<aside style="max-width:900px;margin:0 auto 18px;font:1rem/1.6 Arial,sans-serif;color:#35485b;"><strong>Instructor copy · ' + escape(label) + '</strong><p>Review the course details, links, dates, and access arrangements before sharing. Replace any text in square brackets. To use this in bCourses, copy the course page HTML from the resource site into a new page’s HTML editor. <a href="https://joserlizarraga.github.io/equitable-instruction-design-studio/guides/course-home-setup.html" style="color:#002676;">Read the setup guide</a>.</p></aside>\n' + body + '\n</body></html>\n';
   }
-  return {escape,safeURL,emptyHome,homeExample,home,activity,documentHTML};
+  // Accept plain text only. Keep personal planning notes out of student pages.
+  function studentPage(title,subtitle,sections) {
+    const items=sections.map(([label],i)=>['eid-material-'+i,label]);
+    const body=sections.map(([label,text],i)=>section(items[i][0],label,paragraphs(text))).join('');
+    return shell(title,subtitle,body,items);
+  }
+  return {escape,safeURL,emptyHome,homeExample,home,activity,studentPage,documentHTML};
 })();

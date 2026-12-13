@@ -55,7 +55,7 @@ const EID_HOME_BUILDER = (() => {
     },350);
   }
   function init() {
-    el('landing-builder').innerHTML = '<p class="example-label">Build your landing page</p><h4 id="home-form-title">Fill it in. See it take shape.</h4><p>Write your course details below. The preview and HTML update as you type. Use one item per line for learning goals and first steps.</p><form id="home-form" aria-labelledby="home-form-title" autocomplete="off">' +
+    el('landing-builder').innerHTML = '<a class="map-back enhanced" href="#course">← My course map</a><p class="example-label">Build your landing page</p><h4 id="home-form-title">Fill it in. See it take shape.</h4><p>Write your course details below. The preview and HTML update as you type. Use one item per line for learning goals and first steps.</p><form id="home-form" aria-labelledby="home-form-title" autocomplete="off">' +
       field('home-title','Course number & title',{limit:180,placeholder:'For example, EDUC 140 · The Art of Making Meaning'}) +
       field('home-subtitle','Term or short label <span class="optional">optional</span>',{limit:180,placeholder:'For example, Spring 2027'}) +
       field('home-welcome','Welcome & course purpose',{rows:4,placeholder:'What will students explore, and why does it matter?'}) +
@@ -77,5 +77,17 @@ const EID_HOME_BUILDER = (() => {
     });
     window.addEventListener('pagehide',() => {clearTimeout(saveTimer);try{localStorage.setItem(key,JSON.stringify(draft));}catch{}});
   }
-  return {init,html:() => EID_TEMPLATES.home(draft),review};
+  // The course map and the editable home page are independent browser drafts.
+  function snapshot() {
+    collect();
+    return {...draft,modules:draft.modules.map(m=>({...m}))};
+  }
+  function loadMap(page) {
+    draft={...page,modules:page.modules.map(m=>({...m}))};
+    for(const f of mainFields) el('home-' + f).value=draft[f];
+    renderModules();
+    el('home-form').querySelector('.builder-links').open=true;
+    changed();
+  }
+  return {init,html:() => EID_TEMPLATES.home(draft),review,snapshot,loadMap};
 })();

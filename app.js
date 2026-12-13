@@ -229,7 +229,10 @@ $('copy-instructions').addEventListener('click',() => copyText(currentPageText()
 for(const id of ['copy-html','copy-html-main','copy-home-html']) $(id).addEventListener('click',copyCurrentHTML);
 document.addEventListener('landingchange',() => {if(activeExample === 'home' && activePageView === 'template') updatePagePreview();});
 $('download-html').addEventListener('click',downloadCurrentPage);
-$('copy-review').addEventListener('click',() => copyText('FEEDBACK ON THE TEACHING DESIGN STUDIO\n\nTry the resource with a real course or activity in mind, before reading the background.\n\n1. What did you expect this resource to help you do, and where did you begin?\n2. Which question, example, or button was unclear or hard to use?\n3. Did you leave with something you would use? What would make it more useful?\n\nSend feedback to the person who shared the resource with you. Planner notes are private to your browser.','Review questions copied.'));
+$('copy-review').addEventListener('click',() => {
+  const questions = [...$('review-prompts').children].map((li,i) => (i+1)+'. '+li.textContent);
+  copyText(['FEEDBACK ON THE TEACHING DESIGN STUDIO',$('review-invite').textContent,...questions,'Send your feedback to the person who shared the resource with you.'].join('\n\n'),'Review questions copied.');
+});
 $('clear-plan').addEventListener('click',() => {$('clear-dialog').showModal(); $('cancel-clear').focus();});
 $('cancel-clear').addEventListener('click',() => $('clear-dialog').close());
 $('confirm-clear').addEventListener('click',() => {

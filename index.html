@@ -3,26 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Choose one teaching idea, explore a concrete example, and make a practical plan for your course. A working resource from Equitable Instruction by Design at the Berkeley School of Education.">
+  <meta name="description" content="Explore a teaching question, design one activity, or map a course and build a home page for bCourses. A working resource from Equitable Instruction by Design at the Berkeley School of Education.">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#002676">
   <title>Equitable Instruction by Design | Teaching Design Studio</title>
-  <link rel="icon" href="favicon.svg?v=20261203-templates" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=20261203-templates">
-  <script src="template-design.js?v=20261203-templates" defer></script>
-  <script src="examples.js?v=20261203-templates" defer></script>
-  <script src="landing-builder.js?v=20261203-templates" defer></script>
-  <script src="app.js?v=20261203-templates" defer></script>
+  <link rel="icon" href="favicon.svg?v=20261213-studio" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css?v=20261213-studio">
+  <link rel="stylesheet" href="design.css?v=20261213-studio">
+  <script src="template-design.js?v=20261213-studio" defer></script>
+  <script src="examples.js?v=20261213-studio" defer></script>
+  <script src="landing-builder.js?v=20261213-studio" defer></script>
+  <script src="app.js?v=20261213-studio" defer></script>
+  <script src="situations.js?v=20261213-studio" defer></script>
+  <script src="planning.js?v=20261213-studio" defer></script>
+  <script src="design.js?v=20261213-studio" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <div class="campus-strip"><div class="wrap"><a href="https://bse.berkeley.edu/">Berkeley School of Education</a><span>Faculty resource · Working draft</span></div></div>
+  <div class="campus-strip"><div class="wrap"><a href="https://bse.berkeley.edu/">Berkeley School of Education</a><span><a href="#review">Review this draft</a></span></div></div>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">EI<span>b</span>D</span><span>Equitable Instruction<br>by Design</span></a>
       <button type="button" class="menu-button" id="menu" aria-expanded="false" aria-controls="main-nav">Menu</button>
       <nav id="main-nav" aria-label="Main navigation">
-        <a href="#examples">Examples</a><a href="#studio">My plan</a><a href="#about">About</a>
+        <a href="#guide" class="enhanced">Teaching questions</a><a href="#examples">Examples</a><a href="#course" class="enhanced">Course map</a><a href="#studio">My plan</a><a href="#about">About</a>
         <a class="button small" href="#start">Start here</a>
       </nav>
     </div>
@@ -31,32 +35,68 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="wrap hero-grid">
         <div class="hero-title-block">
-          <p class="eyebrow">For instructors at the Berkeley School of Education</p>
-          <h1 id="hero-title">Start with one<br><em>teaching idea.</em></h1>
+          <p class="eyebrow">Teaching Design Studio</p>
+          <h1 id="hero-title">What would you like to make possible <em>for your students?</em></h1>
+          <p class="hero-intro">Start with a strength you see in your students, a question about your teaching, or a course you’re ready to design.</p>
+          <div class="actions"><a class="button gold" href="#start">Choose a starting point</a><a href="#examples" class="hero-link">Browse examples</a></div>
         </div>
-        <div class="hero-copy">
-          <p class="hero-intro">Choose a discussion activity, clarify an assignment, or give students a clear starting point in bCourses.</p>
-          <p class="hero-description">Each path includes a worked example, instructions to copy or download, and an optional plan for your course.</p>
-          <div class="actions"><a href="#start" class="button gold">Choose a starting point</a><a href="#studio" class="hero-link">I already have an idea</a></div>
-          <p class="hero-meta">Work on your own or with a colleague. No account needed.</p>
+        <div class="folio enhanced" role="group" aria-label="Explore six sample teaching questions">
+          <svg class="ink-lines" width="566" height="432" viewBox="0 0 566 432" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="#83bcc7" stroke-width="1.25" opacity=".62">
+              <path d="M12 292C-5 196 92 66 240 34S555 69 548 167 392 442 203 403 28 327 12 292Z"/>
+              <path d="M19 302C-14 196 74 78 228 37S550 42 553 155 392 421 202 410 36 337 19 302Z"/>
+              <path d="M24 310C-9 203 60 88 212 38S535 16 558 144 382 411 204 416 41 346 24 310Z"/>
+            </g>
+          </svg>
+          <div class="question-paper">
+            <div class="paper-top"><span>Try a teaching question</span><span id="sample-count">1 / 6</span></div>
+            <p id="sample-text" aria-live="polite" aria-atomic="true"></p>
+            <div class="paper-base"><a class="ink-link" id="sample-link" href="#guide-reading">Try this question <span aria-hidden="true">→</span></a>
+              <div class="sample-control"><button type="button" id="sample-prev" aria-label="Previous teaching question">←</button><button type="button" id="sample-next" aria-label="Next teaching question">→</button></div>
+            </div>
+          </div>
+        </div>
+        <noscript><p>Browse the complete examples and templates below. Enable JavaScript to use the guided questions, course map, and planner.</p></noscript>
+      </div>
+    </section>
+    <section class="start-section" id="start" aria-labelledby="start-title">
+      <div class="wrap">
+        <div class="path-heading"><h2 id="start-title">Where would you like to begin?</h2><p>No account needed. Drafts stay in this browser.</p></div>
+        <div class="entry-grid">
+          <a class="entry enhanced" href="#guide">
+            <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M18 2C9 2 3 8 3 16c0 5 2 8 6 11l-1 6 8-3c10 1 17-5 17-14S26 2 18 2Z"/><path d="M13 12c1-6 11-5 10 1-.5 3-5 3-5 7m0 4v.5"/></svg>
+            <h3>Find a starting point</h3><p>Explore a teaching situation or bring your own. Turn it into a learning goal you can use.</p><span>Explore questions <b aria-hidden="true">→</b></span>
+          </a>
+          <a class="entry" href="#examples">
+            <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M28 19v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h13M10 13h6M10 20h3M10 26h10"/><path d="M30 2l4 4-13 13-6 2 2-6zM26 6l4 4"/></svg>
+            <h3>Design one activity</h3><p>Adapt a discussion, an assignment, or a bCourses page. Take away instructions for students.</p><span>Browse examples <b aria-hidden="true">→</b></span>
+          </a>
+          <a class="entry enhanced" href="#course">
+            <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><circle cx="7" cy="7" r="4"/><circle cx="28" cy="29" r="4"/><path d="M11 7h16a5.5 5.5 0 0 1 0 11H9a5.5 5.5 0 0 0 0 11h15M16 15l-3 3 3 3"/></svg>
+            <h3>Plan a course</h3><p>Connect goals, practice, and feedback. Build a course map, a bCourses home page, and a first week.</p><span>Map my course <b aria-hidden="true">→</b></span>
+          </a>
+        </div>
+        <div class="shortcuts"><strong>Go straight to</strong>
+          <a href="?activity=discussion#examples" data-start="discussion">Discussion</a>
+          <a href="?activity=assignment#examples" data-start="assignment">Assignment</a>
+          <a href="?activity=week#examples" data-start="week">Weekly page</a>
+          <a href="?activity=home&amp;view=template#examples" data-start="home" data-open-builder>Course home page</a>
+          <a href="#studio">My plan</a>
         </div>
       </div>
     </section>
-    <section class="start-section section" id="start" aria-labelledby="start-title">
+
+    <section id="workbench" aria-label="Guided design" hidden>
       <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow">Choose one teaching task</p><h2 id="start-title">What would help<br>your next class?</h2></div><p class="heading-aside">Each starting point leads to instructions you can use or adapt. You can go straight to the materials or make a plan for your own course.</p></div>
-        <div class="route-grid">
-          <article class="route-card"><p class="eyebrow">Discussion</p><h3>Help students build on each other’s ideas.</h3><p>A 15-minute reading activity with time to write, compare ideas, and develop a shared response.</p><p class="route-result"><strong>You will get</strong> A class activity and student instructions.</p><a href="?activity=discussion#examples" class="button" data-start="discussion">Get the discussion activity</a></article>
-          <article class="route-card"><p class="eyebrow">Assignment</p><h3>Make the expectations clear.</h3><p>An assignment brief with two response formats, a draft for feedback, and shared assessment criteria.</p><p class="route-result"><strong>You will get</strong> An assignment brief to edit for your course.</p><a href="?activity=assignment#examples" class="button" data-start="assignment">Get the assignment brief</a></article>
-          <article class="route-card"><p class="eyebrow">bCourses</p><h3>Give students a clear place to start.</h3><p>Fill in a course home page, or organize one week’s preparation, activities, and follow-up work.</p><p class="route-result"><strong>You will get</strong> A Berkeley-styled page to copy into bCourses.</p><a href="?activity=home#examples" class="button" data-start="home" data-open-builder>Build a course home page</a><a href="?activity=week#examples" class="route-secondary" data-start="week">Get the weekly page</a></article>
-        </div>
-        <ol class="path-steps" aria-label="How each path works"><li>Choose a teaching task.</li><li>Read the example and adjust it.</li><li>Copy the materials or save your plan.</li></ol>
+        <div class="design-nav"><a href="#start">← All starting points</a><div id="design-links"></div></div>
+        <div id="design-deck"></div>
+        <div id="design-footer"></div>
       </div>
     </section>
 
     <section class="examples section" id="examples" aria-labelledby="examples-title">
       <div class="wrap">
-        <div class="section-heading"><div><p class="eyebrow">See what a change could look like</p><h2 id="examples-title" tabindex="-1">Start with<br>a complete example.</h2></div><p class="heading-aside">Explore a worked example, then make it your own. The course home page has a form and live preview; every page has a Berkeley-styled HTML template you can copy into bCourses.</p></div>
+        <div class="section-heading"><div><p class="eyebrow">See what a change could look like</p><h2 id="examples-title" tabindex="-1">Choose a worked example.</h2></div><p class="heading-aside">Choose an example or a blank template to copy into bCourses. The course home page also has an editable form and a live preview.</p></div>
         <div class="example-tabs" role="tablist" aria-label="Teaching examples">
           <button type="button" role="tab" id="example-tab-discussion" aria-controls="example-panel" aria-selected="true" tabindex="0" data-example="discussion"><span class="tab-category">Discussion</span><span>Build on each other’s ideas</span></button>
           <button type="button" role="tab" id="example-tab-assignment" aria-controls="example-panel" aria-selected="false" tabindex="-1" data-example="assignment"><span class="tab-category">Assignment</span><span>Make the expectations clear</span></button>
@@ -89,7 +129,7 @@
             </div>
             <form id="plan-form" autocomplete="off">
               <div role="tabpanel" id="plan-idea" aria-labelledby="tab-idea" class="plan-panel" tabindex="0">
-                <p class="panel-intro">You can begin with something you enjoy about teaching, something students have told you, or an idea you are curious to try.</p>
+                <p class="panel-intro">Begin with a practice you value or something students have shared. <a href="#guide" class="enhanced">Explore a teaching question</a></p>
                 <div class="field"><label for="context">Course, activity, or assignment <span class="optional">optional</span></label><input id="context" name="context" type="text" maxlength="180" placeholder="For example, a Tuesday discussion or next month’s assignment"></div>
                 <div class="field"><label for="starting">What would you like to keep or change?</label><p id="starting-help" class="field-help">Think of a discussion, assignment, or course page. What do you value about it? What would you like to try?</p><textarea id="starting" name="starting" rows="4" maxlength="8000" aria-describedby="starting-help" placeholder="A few notes are enough."></textarea><details class="hint"><summary>See a sample answer</summary><p data-hint="starting"></p></details></div>
                 <div class="field"><label for="goal">What would you like students to be able to do?</label><p id="goal-help" class="field-help">For example: compare ideas, explain a claim with evidence, or find the next task without extra help.</p><textarea id="goal" name="goal" rows="3" maxlength="8000" aria-describedby="goal-help" placeholder="For example, explain how a classmate helped them see a reading differently."></textarea><details class="hint"><summary>See a sample answer</summary><p data-hint="goal"></p></details></div>
@@ -124,16 +164,39 @@
     </section>
 
     <section class="how section" id="how" aria-labelledby="how-title">
-      <div class="wrap how-grid"><div><p class="eyebrow">Use it your way</p><h2 id="how-title">A starting point.<br>A conversation.</h2></div><div class="how-content"><p class="large-text">Begin with an activity you already use or an idea you want to try. Decide what to keep, what to change, and how to find out whether the change helped.</p><dl class="how-list"><div><dt>Working on your own?</dt><dd>Browse a page example or jot down your idea. Download your notes and revisit them after you try the change.</dd></div><div><dt>Working with a colleague?</dt><dd>Choose a real activity or assignment. Talk through what you want to preserve, what you want to try, and who can help.</dd></div><div><dt>Bringing this to a teaching team?</dt><dd>Invite each person to choose a starting point. Set aside time and resources for the work, then meet again to discuss what students and instructors noticed.</dd></div></dl></div></div>
+      <div class="wrap how-grid"><div><p class="eyebrow">Use it your way</p><h2 id="how-title">A starting point.<br>A conversation.</h2></div><div class="how-content"><p class="large-text">Bring a question, a course, or a practice you want to keep. Decide what to try and how you will learn from students’ experiences.</p><dl class="how-list"><div><dt>Working on your own?</dt><dd>Browse a page example or jot down your idea. Download your notes and revisit them after you try the change.</dd></div><div><dt>Working with a colleague?</dt><dd>Choose a real activity or assignment. Talk through what you want to preserve, what you want to try, and who can help.</dd></div><div><dt>Bringing this to a teaching team?</dt><dd>Invite each person to choose a starting point. Set aside time and resources for the work, then meet again to discuss what students and instructors noticed.</dd></div></dl></div></div>
     </section>
 
     <section class="about section" id="about" aria-labelledby="about-title"><div class="wrap">
-      <div class="about-grid"><div><p class="eyebrow">About this resource</p><h2 id="about-title">Teaching grows<br>through shared work.</h2></div><div><p>This studio grows out of <a href="https://onlineatbse.berkeley.edu/reimagining-higher-education">Equitable Instruction by Design</a>, a Berkeley School of Education Faculty Fellows project developed with the Center for Teaching and Learning and supported by UC Berkeley’s <a href="https://evcp.berkeley.edu/funded-projects">Reimagining Higher Education grant program</a>.</p><p>Our approach begins with the knowledge faculty and students bring. It asks who can take part, whose ideas shape the work, and what support makes a change possible. Those questions are built into the examples and planning prompts.</p><p>This draft is being developed first with Berkeley School of Education instructors. Its page templates and sample plans adapt ideas from the project. They are starting points to try and discuss; their effects on student learning have not been evaluated.</p><p>For the workshop sequence, faculty follow-up, and project findings, <a href="report/">read the 2026 project report</a>.</p></div></div>
-      <details class="about-details"><summary>Project team and source notes</summary><div class="about-details-body"><p><strong>Project leadership:</strong> Glynda A. Hull, PhD. <strong>Instructional design leadership and project coordination:</strong> José Ramón Lizárraga, PhD.</p><p>Catherine Park, PhD, contributed instructional design and pedagogical expertise; Meg Everett served as graduate student researcher; Erin Murphy-Graham, PhD, supported faculty recruitment; and Jenae Cohn, PhD, and the Center for Teaching and Learning were core partners. Participating Faculty Fellows contributed the practices, questions, and designs that inform this work.</p><p>The earlier resource synthesized four July 2026 workshop memos, an analysis of course artifacts, an early interview synthesis, and selected faculty assignments. This studio draws on that synthesis while keeping its examples generalized and its page templates newly written. It does not reproduce private assignments or student work.</p><p>Each teaching example has a source note distinguishing documented designs from new adaptations. Campus support links were checked December 2, 2026. The resource is a planning aid, not an accessibility certification or campus policy guide.</p></div></details>
-      <details class="about-details" id="review"><summary>Reviewing this draft?</summary><div class="about-details-body"><p>Try it with a real course or activity in mind, before reading the background. These are the questions we would like feedback on:</p><ol><li>What did you expect this resource to help you do, and where did you begin?</li><li>Which question, example, or button was unclear or hard to use?</li><li>Did you leave with something you would use? What would make it more useful?</li></ol><button type="button" class="text-button" id="copy-review">Copy the review questions</button><p class="small-note">Share feedback through the person who sent you the link. Notes in the planner are private to your browser.</p></div></details>
+      <div class="about-grid"><div><p class="eyebrow">About this resource</p><h2 id="about-title">Teaching grows<br>through shared work.</h2></div><div><p>This studio grows out of <a href="https://onlineatbse.berkeley.edu/reimagining-higher-education">Equitable Instruction by Design</a>, a Berkeley School of Education Faculty Fellows project developed with the Center for Teaching and Learning and supported by UC Berkeley’s <a href="https://evcp.berkeley.edu/funded-projects">Reimagining Higher Education grant program</a>.</p><p>Our approach begins with the knowledge faculty and students bring. It asks who can take part, whose ideas shape the work, and what support makes a change possible. Those questions are built into the examples and planning prompts.</p><p>This draft is being developed first with Berkeley School of Education instructors. The teaching questions, example goals, course maps, and templates are new adaptations of themes from the workshops, course materials, and December faculty follow-up. These illustrations have not been evaluated for their effects on student learning.</p><p>For the workshop sequence, faculty follow-up, and project findings, <a href="report/">read the 2026 project report</a>.</p></div></div>
+      <details class="about-details"><summary>Project team and source notes</summary><div class="about-details-body"><p><strong>Project leadership:</strong> Glynda A. Hull, PhD. <strong>Instructional design leadership and project coordination:</strong> José Ramón Lizárraga, PhD.</p><p>Catherine Park, PhD, contributed instructional design and pedagogical expertise; Meg Everett served as graduate student researcher; Erin Murphy-Graham, PhD, supported faculty recruitment; and Jenae Cohn, PhD, and the Center for Teaching and Learning were core partners. Participating Faculty Fellows contributed the practices, questions, and designs that inform this work.</p><p>The earlier resource synthesized four July 2026 workshop memos, an analysis of course artifacts, an early interview synthesis, and selected faculty assignments. This studio draws on that synthesis while keeping its examples generalized and its page templates newly written. It does not reproduce private assignments or student work.</p><p>Each teaching example has a source note distinguishing documented designs from new adaptations. Campus support links were checked December 2, 2026. Review your own materials for accessibility and consult current campus guidance before publishing.</p></div></details>
+      <details class="about-details" id="review"><summary>Reviewing this draft?</summary>
+        <div class="about-details-body"><p id="review-invite">Bring a course of your own or try a sample teaching question. You can explore the Studio even if you are between courses.</p>
+          <p class="actions"><a href="#guide-reading">Try a large-class reading scenario</a><a href="#guide">See all six situations</a></p>
+          <ol id="review-prompts">
+            <li>What did you expect the Studio to help you do? Where did you begin?</li>
+            <li>Did it help you put something about your teaching into words or reconsider a choice? What, if anything, changed?</li>
+            <li>Whose perspectives or ways of participating did the example make room for? What was missing?</li>
+            <li>Where did you get stuck, and what would have helped?</li>
+            <li>What would you take into your course? What would you still need to adapt?</li>
+          </ol>
+          <button type="button" class="text-button" id="copy-review">Copy the review questions</button><p class="small-note">Share your feedback with the person who sent you the link. Your drafts stay in this browser.</p>
+        </div>
+      </details>
     </div></section>
   </main>
   <footer><div class="wrap footer-grid"><div><strong>Equitable Instruction by Design</strong><p>Berkeley School of Education · Teaching Design Studio</p></div><div><a href="#studio">Return to my plan</a><a href="report/">Project report</a><a href="https://rtl.berkeley.edu/resources/accessibility-teaching-learning">Accessibility support</a></div></div><div class="wrap footer-bottom"><span>Working draft · December 2026</span><span>Built for inquiry, adaptation, and conversation.</span></div></footer>
+  <dialog id="decision" aria-labelledby="decision-title" aria-describedby="decision-note">
+    <form method="dialog" class="dialog-content"><h2 id="decision-title"></h2><p id="decision-note"></p><div class="actions"><button class="button outline" value="cancel" autofocus>Cancel</button><button class="button" value="confirm" id="decision-ok">Continue</button></div></form>
+  </dialog>
+  <dialog id="student-copy" aria-labelledby="student-copy-title">
+    <div class="dialog-content">
+      <div class="design-nav"><h2 id="student-copy-title">Student preview</h2><button type="button" id="close-student" class="button outline small">Close</button></div>
+      <p id="student-note">Review the wording and replace any prompts in brackets before sharing. Only the student page below is included in the HTML.</p>
+      <div class="actions"><button class="button" id="copy-design-html">Copy bCourses HTML</button><button class="button outline" id="save-design-html">Download HTML</button><button class="text-button" id="copy-design-text">Copy text</button></div>
+      <p role="status" id="export-status"></p><div id="student-body"></div>
+    </div>
+  </dialog>
   <dialog id="clear-dialog" aria-labelledby="clear-title"><div class="dialog-content"><p class="eyebrow">Your browser draft</p><h2 id="clear-title">Start a fresh draft?</h2><p>This clears the notes saved on this device. Download a copy first if you want to keep them.</p><div class="actions"><button type="button" class="button" id="confirm-clear">Clear draft</button><button type="button" class="button outline" id="cancel-clear">Keep my notes</button></div></div></dialog>
   <dialog id="copy-dialog" aria-labelledby="copy-title"><div class="dialog-content"><h2 id="copy-title">Copy your text</h2><p>Automatic copying is unavailable in this browser. Select the text below and copy it, or use a download button.</p><label class="sr-only" for="copy-fallback">Text to copy</label><textarea id="copy-fallback" rows="12" readonly></textarea><button type="button" class="button" id="close-copy">Done</button></div></dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
